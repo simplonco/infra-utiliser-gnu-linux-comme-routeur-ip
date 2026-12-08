@@ -4,7 +4,7 @@ description: "Découvre comment la pile IP du noyau Linux peut assumer la foncti
 show_toc: true
 ---
 
-# Introduction
+## Introduction
 
 Dans un réseau IP, un routeur est un nœud permettant d'interconnecter des réseaux logiques distincts.
 Il s'agit d'une passerelle (en anglais : *gateway*), d'un intermédiaire. Ainsi tous les paquets devant aller d'un des réseaux logiques auxquel le routeur est connecté à un autre doivent lui être envoyés. Son rôle particulier consiste alors à transmettre le paquet au lieu de le jeter, comme le ferait un hôte du réseau quand il reçoit un paquet qui ne lui est pas destiné.
@@ -15,15 +15,15 @@ C'est le cas du noyau Linux. Donc n'importe quelle machine Linux peut servir de 
 
 ![Plan d'un projet avec 4 réseaux interconnecté par 3 routeurs](images/plan-reseau-routeurs.png)
 
-# 🤓 Objectifs :
+## 🤓 Objectifs :
 
 - ✅ Comprendre le routage IP
 - ✅ Concevoir des tables de routage et faire communiquer des réseaux IP distincts
 - ✅ Configurer les fonctionnalités de routage d'un système GNU/Linux
 
-# 👉 Le routage
+## 👉 Le routage
 
-## 📑 Communication dans un même réseau (rappel)
+### 📑 Communication dans un même réseau (rappel)
 
 Lorsque des hôtes sont sur le même réseau physique, par exemple lorsqu'ils sont tous connectés sur le même commutateur Ethernet, et qu'on souhaite leur permettre de communiquer avec le protocole IP, il suffit de leur allouer à chacun une adresse IP distincte et un masque de sous réseau plaçant toutes les adresses dans le même réseau logique.
 
@@ -63,7 +63,7 @@ Les 16 bits suivant permettent de faire des sous réseaux au besoin et les 64 de
 
 Plutôt que de sortir tes dés à $2^{40}$ faces, un générateur tel que celui-ci : [Unique Local IPv6 Generator](https://www.unique-local-ipv6.com), peut-être pratique pour tirer au sort un identifiant de site pour ton réseau (et les sous-réseaux qui le composent dans le cas d'un redécoupage en sous-réseaux local).
 
-## 📚 Sortir du réseau
+### 📚 Sortir du réseau
 
 Le propos du protocole IP - *Internet Protocol* - est de permettre l'interconnexion de réseaux (comme son nom l'indique).
 Il permet donc à des machines sur des réseaux physiques différents (et donc sur des réseaux IP différents) de communiquer ensemble à condition que ces réseaux soient reliés, directement ou indirectement, par des passerelles (des équipements connectés à plusieurs réseaux simultanément) appelées **routeurs**.
@@ -119,7 +119,7 @@ On appelle le routeur associé à l'adresse `default` la **passerelle par défau
 
 La table de routage de nombreux hôtes du réseaux est constituée uniquement d'une passerelle par défaut. C'est le cas de tous les hôtes qui sont connecté à un réseau sur lequel se trouve un seul routeur. Ainsi pour ces machines le routage devient très simple : *"Quand tu ne sais pas, envoie à ta passerelle par défaut"*.
 
-## 📚 Construire les tables de routage
+### 📚 Construire les tables de routage
 
 Chaque nœud d'un réseau IP (donc d'une interconnexion de réseaux logiques) doit disposer de sa propre table de routage.
 
@@ -138,7 +138,7 @@ Au chapitre 4 de cet article de François Goffinet tu as une explication sur le 
 
 - - -
 
-# 👉 Configurer un routeur GNU/Linux
+## 👉 Configurer un routeur GNU/Linux
 
 Dans la suite de cette quête, tu vas construire une interconnexion de réseaux IP nécessitant du routage et où les routeurs sont des machines **GNU/Linux** sous **Debian**.
 
@@ -158,7 +158,7 @@ Il n'est pas nécessaire de réaliser l'ensemble des manipulations qui y sont d�
 [https://enix.io/fr/blog/creer-un-lab-reseau-sans-se-ruiner/](https://enix.io/fr/blog/creer-un-lab-reseau-sans-se-ruiner/)
 {:.alert-info}
 
-## 📑 La configuration réseau sous GNU/Linux (rappel)
+### 📑 La configuration réseau sous GNU/Linux (rappel)
 
 La configuration du réseau sous GNU/Linux peut être fait dynamiquement à l'aide de la commande `ip`.
 Les modifications sont alors effectives immédiatement. En revanche, elles ne sont pas stockées dans la configuration de la machine et disparaissent alors à chaque redémarrage.
@@ -199,7 +199,7 @@ Décrit la configuration de table de routage statiques sur une Debian
 [https://www.mybluelinux.com/debian-permanent-static-routes/](https://www.mybluelinux.com/debian-permanent-static-routes/)
 {:.alert-info}
 
-## 🔬 Exercice - étape 1
+### 🔬 Exercice - étape 1
 
 Commence par construire un réseau physique avec 2 machines et fait communiquer ces 2 machines avec IPv4 et IPv6.
 
@@ -241,7 +241,7 @@ iface ens4 inet6 static
 ```
 </details>
 
-## 🔬 Exercice - étape 2
+### 🔬 Exercice - étape 2
 
 On ajoute maintenant un routeur (r0) à ce réseau.
 
@@ -304,7 +304,7 @@ iface ens4 inet6 static
 
 - - -
 
-# ☝️ Résumé
+## ☝️ Résumé
 
 Les tables de routage permettent d'indiquer par quel·s routeur·s passer pour sortir du réseau.
 
@@ -353,7 +353,7 @@ Le noyau Linux peut se comporter comme un routeur, il est donc possible de monte
 
 - - -
 
-# 💪 Challenge
+## 💪 Challenge
 
 À la suite de l'étape 2 :
 
@@ -387,7 +387,7 @@ Il faut donc indiquer pour r0 que l'accès à `10.0.1.0/24`/`fd<ton id de site>:
 </details>
 Configure toutes les machines pour que la communication soit possible depuis n'importe laquelle vers toutes les autres puis poste les commandes permettant la configuration dynamique de chacune et les fichiers de configuration de toutes les machines.
 
-# 🧐 Critères d'acceptation
+### 🧐 Critères d'acceptation
 
 Les commandes données et les fichiers de configuration proposés permettent chacun de faire communiquer l'ensemble des machines suivantes :
 
